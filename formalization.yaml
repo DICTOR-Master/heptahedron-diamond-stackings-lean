@@ -1,0 +1,274 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "The regular heptahedron in every diamond stacking"
+  description: >-
+    The heptahedron cut from the regular tetrahedron (three corners cut off a
+    third of the way along the edges) tiles space with its point reflection;
+    its cores sit on the diamond network. No piece crosses the planes
+    x - y - z = 4m, so turning everything above any of them by 60 degrees about
+    a diamond bond again gives a tiling. For every word in c and h the
+    development proves that the turned tiling is a tiling by copies of the
+    piece, that every core has exactly four bonded cores, that bonded cores
+    share a whole hexagon, that the small tetrahedra share corners in pairs,
+    and that the bonds across a plane are eclipsed exactly at the h planes
+    while all other bonds are staggered: one piece builds every stacking of
+    diamond. In every stacking every piece touches ten pieces; the number of
+    pieces at network distance 2 and the numbers of closed walks of lengths 3
+    and 4 at a piece take only six sets of values, decided by the letters of
+    the four planes nearest the piece; and the triangles
+    in a layer plane meet whole triangles at h planes and lie inside pentagons
+    at c planes. All of this holds for one-sided and for two-sided words (one
+    letter for every plane, e.g. the bi-infinite Fibonacci word). The
+    walk counts of the contact network thus depend on the stacking within two
+    steps, whereas on diamond's own bond network the closed walks and closed
+    non-backtracking loops at an atom are the same in every stacking (DICTO's
+    paper #102). The piece is half of a rhombohedron, a space-filling type in
+    Goldberg's 1978 list (7-XVII). This formalises Propositions 1, 3, 4 and
+    Theorem 2 of DICTO's paper #127.
+  authors:
+    - "DICTO"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "DICTO"
+
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52C22", "52B10", "52C23", "05C30"]
+
+sources:
+  - title: "Paper #127 (draft, December 2026; title not final): Propositions 1, 3, 4 and Theorem 2"
+    authors:
+      - "DICTO"
+    id: "DICTO paper #127 (draft)"
+    type: "paper"
+    location: "not yet published"
+    relationship: "formalizes"
+    note: >-
+      Propositions 1, 3, 4 and Theorem 2 are formalised (Proposition 3 as set
+      statements: the shares of face areas are not); the number sequences of
+      Section 6 beyond the terms given by Proposition 4, and Theorem 5
+      (Section 7), are not. The draft is not yet public; the statements, their
+      explanation and the proof account are in this repository (README.md).
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "participated"
+  - title: "Packing, tiling, and covering with tetrahedra"
+    authors:
+      - "J. H. Conway"
+      - "S. Torquato"
+    id: "doi:10.1073/pnas.0601389103"
+    type: "paper"
+    location: "PNAS 103 (2006) 10612-10617"
+    relationship: "background"
+    note: "The piece (a truncated tetrahedron with a small tetrahedron glued to it) and its tiling."
+  - title: "On the space-filling heptahedra"
+    authors:
+      - "M. Goldberg"
+    id: "doi:10.1007/BF00181630"
+    type: "paper"
+    location: "Geom. Dedicata 7 (1978) 175-184"
+    relationship: "background"
+    note: >-
+      Section 4: a plane through the centre of a rhombohedron that cuts all six
+      faces divides it into two congruent space-filling heptahedra; the table
+      lists the type 7-XVII ("1/2 of rhombohedron"), the type of the piece.
+  - title: "On the space-filling hexahedra"
+    authors:
+      - "M. Goldberg"
+    id: "doi:10.1007/BF00181585"
+    type: "paper"
+    location: "Geom. Dedicata 6 (1977) 99-108"
+    relationship: "background"
+    note: "Section 4: halves of rhombohedra cut through the centre."
+  - title: "Families of tessellations of space by elementary polyhedra via retessellations of face-centered-cubic and related tilings"
+    authors:
+      - "R. Gabbrielli"
+      - "Y. Jiao"
+      - "S. Torquato"
+    id: "doi:10.1103/PhysRevE.86.041141"
+    type: "paper"
+    location: "Phys. Rev. E 86 (2012) 041141"
+    relationship: "background"
+    note: "The layers of the honeycomb, its four sets of planes and sliding layers (Fig. 12 there); the turn of Theorem 2 is not there."
+  - title: "The DICTO Heptahedra (paper #126)"
+    authors:
+      - "DICTO"
+    id: "doi:10.5281/zenodo.24698638"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.24698638"
+    relationship: "background"
+    note: "The regular tiling (Theorem 1 there); the cover and disjointness proofs of Stacking are those of #126."
+  - title: "Every Site Hears the Same: the Loop Equality Is a Theorem (paper #102, version 6; Theorem 1 and Theorem 5)"
+    authors:
+      - "DICTO"
+    id: "doi:10.5281/zenodo.24241321"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.24241321"
+    relationship: "background"
+    note: >-
+      The contrast in Proposition 4: on the bond network of every close-packed
+      stacking the closed walks and closed non-backtracking loops at an atom
+      are the same in every stacking, and the polygons through an atom up to
+      length 17; the first difference is at length 18.
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "participated"
+  - title: "Eindimensionale Fehlordnung in Kristallen und ihr Einfluss auf die Roentgeninterferenzen. I."
+    authors:
+      - "H. Jagodzinski"
+    type: "paper"
+    location: "Acta Cryst. 2 (1949) 201-207"
+    relationship: "background"
+    note: "The c/h notation for the layers of a stacking."
+
+related_formalizations:
+  - id: "https://github.com/DICTOR-Master/loop-equality-lean/tree/2a70b4e4935513da4b4495b4676999b0a0120f74"
+    relationship: "other"
+    note: >-
+      DICTO's registered Palomar entry for the Loop Equality (#102): on
+      diamond's bond network walk and loop counts at an atom do not depend on
+      the stacking. No code is shared; it is cited for the contrast with
+      Proposition 4 here.
+
+status:
+  scope: >-
+    Formalised in R^3 with exact arithmetic: Proposition 1 (free planes); the
+    60 degree turn; Theorem 2 (a) for every one-sided word and every choice of
+    axes (word_tiling); Theorem 2 (b), (c) for every one-sided word whose axes
+    are diamond bonds crossing their planes (four_bonds, hexagons, corners,
+    letters_across, letters_inside); the offset tables (piece_offsets);
+    Proposition 4 (a), every piece touches exactly ten pieces in every stacking
+    (ten_contacts, ten_neighbours) and Proposition 4 (b), (c), the counts at
+    distance 2 and the closed walks of lengths 3 and 4 (prop4_b, prop4_c_local,
+    prop4_c_own_h, prop4_c_own_c, prop4_c_regular); Proposition 3 as set
+    statements (prop3_h: at h planes the triangles meet whole; prop3_c: at c
+    planes a triangle lies inside the face across the plane). The same for
+    every two-sided word (two_sided_rule, two_sided_extends, window_copy,
+    word_tiling2, four_bonds2, hexagons2, corners2, letters_across2,
+    letters_inside2, prop3_h2, prop3_c2, ten_neighbours2, prop4_b2,
+    prop4_c_local2, prop4_c_own_h2, prop4_c_own_c2, prop4_c_regular2). Not
+    formalised: the areas and area shares (1/7, 6/7) of Proposition 3; the
+    number sequences of Section 6 beyond the terms at distance 1 and 2 and
+    walk lengths 3 and 4 given by Proposition 4; Theorem 5 (Section 7); the
+    paper's computer checks, which the Lean proofs replace for the statements
+    above.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus (Anthropic)"]
+      framework: "Claude Code (Opus)"
+      tool_setup: >-
+        A Claude Code agent wrote the Lean statements and proofs in a terminal
+        session, compiling with Lake against Mathlib v4.35.0-rc2 on a Linux
+        workstation; plain Mathlib tactics (omega, decide, linarith, nlinarith,
+        ring, abel).
+      cost:
+        wall_time: "2-4 December 2026"
+        spend_usd: "subscription-based"
+        hardware: "local Linux workstation"
+      prompting_notes: >-
+        DICTO proposed the question (a proper stacking of heptahedra and
+        diamond), the building by turns and the order of work; the agent
+        followed the paper's proofs module by module, with milestone builds and
+        negative controls.
+  spend_usd: "subscription-based"
+  notes: >-
+    DICTO asked the question and directed the work; the Lean statements and
+    proofs were written by the agent. Every milestone was checked by a clean
+    Lake build and by #print axioms (only propext, Classical.choice and
+    Quot.sound). No independent human line-by-line audit of the Lean code has
+    been made.
+
+fidelity:
+  divergences: >-
+    (1) Words are one-sided (w : N -> Bool; the planes x - y - z = 4n with
+    n <= 0 are c; finite words included) or two-sided (w : Z -> Bool; the layer
+    between s = 0 and s = 4 stays, the layers below an h plane are turned back
+    by the inverse turn). For two-sided words the statements are proved by the
+    window lemma (window_copy): everything above any plane s = -4K is one rigid
+    copy of the part above s = 0 of a one-sided word, letter by letter. (2)
+    Points of the pieces are given in integer coordinates scaled by 6, by
+    offset tables from each core centre; piece_offsets checks the tables
+    against the piece. (3) The letters are stated by the squared distances
+    between the other neighbours of a bond's two ends (eclipsed: 25/3 or 49/3;
+    staggered: 11 or 19), which is how eclipsed and staggered differ for
+    tetrahedral bonds of length sqrt 3. (4) The axis of each turn is the middle
+    of a crossing bond in the coordinates before the turn, as in the paper's
+    construction g_m = g_(m-1) R_m.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement file was compared with the #127 draft (correspondence table in
+    README.md). Negative controls: the letters swapped, five bonds, the
+    hexagonal window for every plane, an unpaired corner, a hexagon of four
+    vertices, inside-layer bonds eclipsed, and axes that are not crossing bonds
+    each make the proofs fail; for two-sided words, the layers below not turned
+    back, the letter below read one plane off, the window's letters shifted, a
+    window too small, h and c swapped across a plane, the far plane's side
+    swapped in Proposition 4 (c), and whole triangles claimed at a c plane each
+    make the proofs fail. Five changed Challenge statements (five bonds, a
+    wrong value in Proposition 4 (b), the inclusion reversed in Proposition 3,
+    h and c swapped across a plane, slab 0 claimed fixed) are rejected by the
+    comparator. The paper #127 is a draft and has not been reviewed.
+
+alignment:
+  namespace: "HeptaStacking"
+  statements:
+    - source: "#127 Proposition 1"
+      lean: "HeptaStacking.free_planes"
+      module: "Challenge"
+      status: "proved"
+      note: "With free_planes_f3, free_planes_f4 and no_free_plane_f1."
+    - source: "#127 Theorem 2 (a)"
+      lean: "HeptaStacking.word_tiling"
+      module: "Challenge"
+      status: "proved"
+      note: "Every one-sided word, any axes."
+    - source: "#127 Theorem 2 (b)"
+      lean: "HeptaStacking.four_bonds"
+      module: "Challenge"
+      status: "proved"
+      note: "With hexagons, letters_across and letters_inside; axes are diamond bonds crossing their planes (axesOK)."
+    - source: "#127 Proposition 4 (a)"
+      lean: "HeptaStacking.ten_contacts"
+      module: "Challenge"
+      status: "proved"
+      note: "Touching along a positive area: three common points not on a line; with ten_neighbours (the contact network)."
+    - source: "#127 Proposition 4 (b)"
+      lean: "HeptaStacking.prop4_b"
+      module: "Challenge"
+      status: "proved"
+      note: "Six sets of values of (pieces at distance 2, closed walks of length 3, of length 4)."
+    - source: "#127 Proposition 4 (c)"
+      lean: "HeptaStacking.prop4_c_local"
+      module: "Challenge"
+      status: "proved"
+      note: "With prop4_c_own_h, prop4_c_own_c and prop4_c_regular."
+    - source: "#127 Proposition 3"
+      lean: "HeptaStacking.prop3_h"
+      module: "Challenge"
+      status: "proved"
+      note: "With prop3_c. Set statements; the area shares are not formalised."
+    - source: "#127 Theorem 2 (c)"
+      lean: "HeptaStacking.corners"
+      module: "Challenge"
+      status: "proved"
+      note: "Every corner of a small tetrahedron is a corner of exactly two small tetrahedra."
+    - source: "#127 Theorem 2, Propositions 3 and 4, two-sided words"
+      lean: "HeptaStacking.window_copy"
+      module: "Challenge"
+      status: "proved"
+      note: "With two_sided_rule, two_sided_extends and the theorems ending in 2 (word_tiling2 ... prop4_c_regular2)."
+
+acknowledgements: >-
+  Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical
+  credits as listed under sources: Goldberg; Conway and Torquato; Gabbrielli,
+  Jiao and Torquato; Jagodzinski.
