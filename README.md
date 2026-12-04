@@ -199,6 +199,8 @@ partner, the h pentagon claimed whole, the partners read with the bottom rule an
 layers below not turned back (turned forward), the letter below read one plane off, the window's letters shifted by one, a
 window too small, the far plane's side swapped in Proposition 4 (c), and whole triangles claimed at a c plane.
 
+Resources. Measured on a fresh clone: clean build plus the comparator with all three kernels take about 15 minutes on 16 cores, peak 21.7 GB, within the Palomar runner (16 cores, 32 GB). The independent kernel con-ron needs about 18.9 GB for this entry whatever the number of workers, so it cannot run on a 16 GB machine such as the free GitHub runner; there the comparator job is expected to fail for memory, not for a mismatch.
+
 Submission, when the author decides: <https://submit.palomar-registry.org/>.
 
 ## Authorship
