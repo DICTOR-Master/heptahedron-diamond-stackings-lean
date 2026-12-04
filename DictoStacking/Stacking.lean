@@ -5,7 +5,7 @@ public import Mathlib
 @[expose] public section
 
 /-!
-# The DICTO Heptahedra in every diamond stacking: the layers and the turned tilings (paper #127, draft)
+# One piece in every diamond stacking: the layers and the turned tilings (paper #127)
 
 The regular heptahedron `H0` (the tetrahedron `(0,0,0), (3,3,0), (3,0,3), (0,3,3)` with three corners cut a third of the
 way along the edges; Conway and Torquato's piece) tiles space with its point reflection `HI0` by the lattice `fcc` (paper #126,

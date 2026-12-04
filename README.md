@@ -1,7 +1,7 @@
 # The regular heptahedron in every diamond stacking, in Lean
 
-A Lean 4 / Mathlib formalisation of **Propositions 1, 3, 4 and Theorem 2 of DICTO's paper #127** (draft, December 2026; title not
-final): the heptahedron cut from the regular tetrahedron builds every stacking of diamond, cubic and hexagonal layers in any
+A Lean 4 / Mathlib formalisation of **Propositions 1, 3, 4 and Theorem 2 of DICTO's paper #127**, *One Piece in Every Diamond Stacking*
+(Version 1, 4 December 2026, DICTO DOI: [10.5281/zenodo.24816786](https://doi.org/10.5281/zenodo.24816786)): the heptahedron cut from the regular tetrahedron builds every stacking of diamond, cubic and hexagonal layers in any
 order, with every bond a whole shared hexagon; and in every stacking the walk counts of the pieces' contact network depend on the
 letters of the planes near each piece, which on the bond network of diamond itself they do not. Words may be one-sided or two-sided (one letter for every
 plane, e.g. the bi-infinite Fibonacci word).
@@ -205,9 +205,9 @@ Submission, when the author decides: <https://submit.palomar-registry.org/>.
 
 ## Authorship
 
-DICTO proposed the question (a proper stacking of heptahedra and diamond), the building by turns and the conjecture of
+DICTO proposed a proper stacking of heptahedra and diamond, the building by turns and the conjecture of
 Proposition 4, and directed the work. Proofs, computations, the Lean statements and proofs, and drafting were done with Claude
-(Anthropic); see `formalization.yaml`, section `automation`. The paper #127 is a draft and has not been reviewed; no
+(Anthropic); see `formalization.yaml`, section `automation`. The paper #127 has not been peer reviewed; no
 independent human line-by-line audit of the Lean code has been made.
 
 ## Licence

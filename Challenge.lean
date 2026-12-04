@@ -9,8 +9,8 @@ public import Mathlib
 
 Statement surface: definitions and theorem statements only, every proof `sorry`; the proofs are in `Solution.lean`.
 
-Source: DICTO, paper #127 (draft, December 2026; title not final): Proposition 1,
-Theorem 2, Proposition 3 and Proposition 4.
+Source: DICTO, One Piece in Every Diamond Stacking, paper #127, Version 1, 4 December 2026,
+DICTO DOI: 10.5281/zenodo.24816786: Proposition 1, Theorem 2, Proposition 3 and Proposition 4.
 
 The piece `H0` is the regular tetrahedron `O = (0,0,0), X₁ = (3,3,0), X₂ = (3,0,3), X₃ = (0,3,3)` with its three corners `Xᵢ`
 cut off a third of the way along the edges (half of a rhombohedron, Goldberg's space-filling type 7-XVII; Conway and
