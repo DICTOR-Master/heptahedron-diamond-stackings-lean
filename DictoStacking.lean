@@ -16,3 +16,5 @@ public import DictoStacking.FaceShare
 public import DictoStacking.FaceWord
 public import DictoStacking.TwoSided
 public import DictoStacking.ThreeSolid
+public import DictoStacking.VolTet
+public import DictoStacking.ThreeVol

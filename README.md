@@ -74,7 +74,8 @@ tiles space by the lattice `fcc`; the cores sit on the diamond network.
   disjoint interiors (`hepta_disjoint`); it is the convex hull of fifteen corners (`three_solid_hull`), which are exactly its
   extreme points (`three_solid_extreme`, `corners_int`); its eleven faces (`solidH_faces`, `faces_valid`, `face_sizes`) are a
   nine-sided face, an equilateral triangle (`face_equilateral`), three regular hexagons (`face_hexagon`) and six right
-  triangles (`face_right`), and it has 24 edges (`edge_count`, pairs of corners on two common faces). (b) Its copies
+  triangles (`face_right`), and it has 24 edges (`edge_count`, pairs of corners on two common faces); its volume is `1728` in
+  the model and `2√2/27` at edge 1 (`three_solid_volume`, `three_solid_volume_unit`; `1728 = 2√2/27 × (18√2)³`). (b) Its copies
   `tile k t`, in two orientations `k` (half turns about the `z`-axis and about `(1, -1, 0)`, then a translation) at the vectors
   `t` of 12 times the fcc lattice, cover space and have pairwise disjoint interiors (`three_tiling`); the two copies of a period
   are not translates of each other (`two_orientations`). Control: a copy shifted by one unit overlaps a copy of the tiling
@@ -102,6 +103,7 @@ tiles space by the lattice `fcc`; the cores sit on the diamond network.
 | Theorem 5, the model (proof of (b)) | `bip_model` |
 | Theorem 5 (a): convex union, disjoint interiors | `three_solid_eq`, `three_solid_convex`, `hepta_disjoint` |
 | Theorem 5 (a): 11 faces, 15 corners, 24 edges | `three_solid_hull`, `three_solid_extreme`, `corners_int`, `solidH_faces`, `faces_valid`, `face_sizes`, `face_equilateral`, `face_right`, `face_hexagon`, `edge_count` |
+| Theorem 5 (a): volume `2√2/27` (1728 in the model) | `three_solid_volume`, `three_solid_volume_unit` |
 | Theorem 5 (b) | `three_tiling`, `two_orientations` |
 | Theorem 5, the shifted copy (the paper's control) | `shift_control` |
 
@@ -118,9 +120,8 @@ bond crossing its plane (`axesOK`, `axesOK2`).
 * the number sequences of Section 6 beyond Proposition 4 (pieces at distance n and closed walks of length n for n up to 14): of
   their terms only those at distance 1 and 2 and walk lengths 3 and 4 are proved here, for every stacking, through
   `ten_neighbours`, `prop4_b` and, for the regular tiling, `prop4_c_regular` (33, 18, 334);
-* in Theorem 5 (a), the volume `2√2/27` (Mathlib has no volume formula for polytopes; `ThreeGen` already gives a triangulation
-  of the solid into 14 tetrahedra with corners among the fifteen, of total determinant volume 1728 in the model, but the
-  measure of a tetrahedron is not derived), the dihedral angles of the proof, and the reading of the faces and edges as the
+* in the proof of Theorem 5 (a), the dihedral angles (their cosines are stated in the proof, not in the theorem), and the
+  reading of the faces and edges as the
   faces and edges of a polytope: the entry proves the eleven half-spaces and the corners on each plane as integer data, and
   counts as edges the pairs of corners on two common faces;
 * the paper's search for Theorem 5 (the numerical search of 36,675 placements; the exact SAT search on a torus), which the
@@ -201,19 +202,24 @@ a triangulation into 14 tetrahedra giving barycentric weights, so the solid lies
 tight face inequalities at each corner, so each is extreme), `ThreeSolid` (the union of the heptahedra equals the half-spaces:
 a point of the solid lies in the heptahedron of the sector where its coordinate opposite a base corner is least, with explicit
 weights; the cover of space by the floor of the lattice coordinates and the parallelepiped; disjoint interiors: a point inside
-two copies bounds the lattice difference, and each of the remaining cases is refuted by `linarith`; the face data by `decide`).
+two copies bounds the lattice difference, and each of the remaining cases is refuted by `linarith`; the face data by `decide`),
+`VolTet` (a tetrahedron of `ℝ × ℝ × ℝ` has volume `|det| / 6`, the image of the standard tetrahedron of volume `1/6`, whose
+volume comes from the ball of the sum norm by three halvings; these proofs are copied from DICTO's geometry library; a plane
+has volume zero; scaling by `r` multiplies volume by `|r|³`), `ThreeVol` (generated: the solid is the union of the 14
+tetrahedra of the triangulation, each leaf of the decision tree naming its tetrahedron; for each pair of tetrahedra an integer
+plane with the two on its two sides, so they overlap in a null set; the determinants sum to `10368 = 6 · 1728`).
 `Solution.lean` transfers each theorem by definitional unfolding and, for the graph, `contactGraph_eq`.
 
 ## Files
 
-- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 59 compared theorems; read this
+- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 61 compared theorems; read this
   first.
 - `Solution.lean`: the same definitions and statements with proofs, each transferred from the library by definitional
   unfolding (for the contact network, `contactGraph_eq`).
 - `DictoStacking/`: the proof library (Stacking, Bonds, Hexagons, Reduction, Compose, ContactGeom, ContactRef, ContactRule,
-  ContactTen, ContactWalk, ContactBall, ContactCount, FaceShare, FaceWord, TwoSided, ThreeDefs, ThreeGen, ThreeSolid).
-  `ContactRef`, `FaceShare` and `ThreeGen` are generated tables with certificates; Lean re-checks every certificate.
-- `comparator.json`: the 59 compared theorems and the permitted axioms.
+  ContactTen, ContactWalk, ContactBall, ContactCount, FaceShare, FaceWord, TwoSided, ThreeDefs, ThreeGen, ThreeSolid, VolTet, ThreeVol).
+  `ContactRef`, `FaceShare`, `ThreeGen` and `ThreeVol` are generated tables with certificates; Lean re-checks every certificate.
+- `comparator.json`: the 61 compared theorems and the permitted axioms.
 - `CLAIMS.md`: every claim of the paper and the theorems that prove it.
 - `formalization.yaml`: metadata (v0.4).
 
@@ -234,13 +240,14 @@ Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. `scripts/verify
 Controls. Changed Challenge statements are rejected by the comparator: five bonds instead of four, a wrong value in the six
 sets of Proposition 4 (b), at a c plane the face across the plane claimed inside the triangle, h and c swapped across a plane
 (two-sided words), slab 0 instead of slab 1 claimed fixed, and for Theorem 5 25 edges instead of 24, the corners cut at a
-quarter instead of a third, and the two copies of a period claimed translates of each other. In Lean, `shift_control` proves
+quarter instead of a third, the two copies of a period claimed translates of each other, and the volume 1729 instead of 1728. In Lean, `shift_control` proves
 that the model with one copy shifted by one unit overlaps. Changed library statements fail to compile: the letters
 swapped, five bonds, the hexagonal window for every plane, an unpaired corner, a hexagon of four vertices, inside-layer bonds
 eclipsed, and axes that are not crossing bonds; for Proposition 3, the c triangle claimed equal to the pentagon, a wrong
 partner, the h pentagon claimed whole, the partners read with the bottom rule and the wrong plane; for two-sided words, the
 layers below not turned back (turned forward), the letter below read one plane off, the window's letters shifted by one, a
-window too small, the far plane's side swapped in Proposition 4 (c), and whole triangles claimed at a c plane.
+window too small, the far plane's side swapped in Proposition 4 (c), and whole triangles claimed at a c plane; for the volume,
+a wrong determinant total and a separating plane moved by one.
 
 Resources. Measured on a fresh clone: clean build plus the comparator with all three kernels take about 15 minutes on 16 cores, peak 21.7 GB, within the Palomar runner (16 cores, 32 GB). The independent kernel con-ron needs about 18.9 GB for this entry whatever the number of workers, so it cannot run on a 16 GB machine such as the free GitHub runner; there the comparator job is expected to fail for memory, not for a mismatch.
 

@@ -60,6 +60,8 @@
     "HeptaStacking.edge_count",
     "HeptaStacking.three_tiling",
     "HeptaStacking.two_orientations",
+    "HeptaStacking.three_solid_volume",
+    "HeptaStacking.three_solid_volume_unit",
     "HeptaStacking.shift_control"
   ],
   "definition_names": [],

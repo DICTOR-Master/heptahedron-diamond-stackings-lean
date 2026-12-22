@@ -49,7 +49,7 @@ diamond network.
   (`three_solid_convex`), with pairwise disjoint interiors of the heptahedra (`hepta_disjoint`), the convex hull of its fifteen
   corners, exactly its extreme points (`three_solid_hull`, `three_solid_extreme`, `corners_int`); faces and edges as integer
   data (`solidH_faces`, `faces_valid`, `face_sizes`, `face_equilateral`, `face_right`, `face_hexagon`, `edge_count`); its
-  copies `tile k t` in two orientations at the vectors of `lat12` tile space (`three_tiling`, `two_orientations`); a copy
+  volume, 1728 in the model and `2√2/27` at edge 1 (`three_solid_volume`, `three_solid_volume_unit`); its copies `tile k t` in two orientations at the vectors of `lat12` tile space (`three_tiling`, `two_orientations`); a copy
   shifted by one unit overlaps (`shift_control`).
 
 With Claude (Anthropic).
@@ -930,6 +930,17 @@ theorem three_tiling :
 /-- **Theorem 5 (b): two orientations.** The two copies of a period are not translates of each other. -/
 theorem two_orientations : ¬ ∃ v : P, tile true (0, 0, 0) = (· + v) '' tile false (0, 0, 0) := by
   exact DictoStacking.two_orientations
+
+/-- **Theorem 5 (a): the volume.** In the integer model (edge `18√2`) the solid has volume `1728`. -/
+theorem three_solid_volume : MeasureTheory.volume threeSolid = 1728 := by
+  exact DictoStacking.three_solid_volume
+
+open scoped Pointwise in
+/-- **Theorem 5 (a): volume `2√2/27`.** Scaled by `1/(18√2)`, so that the bipyramid has edge 1, the solid has volume
+`2√2/27`. -/
+theorem three_solid_volume_unit :
+    MeasureTheory.volume ((1 / (18 * √2) : ℝ) • threeSolid) = ENNReal.ofReal (2 * √2 / 27) := by
+  exact DictoStacking.three_solid_volume_unit
 
 /-- **Control.** A copy shifted by one unit overlaps a copy of the tiling in interior points. -/
 theorem shift_control : ¬ Disjoint (interior (tile false (1, 0, 0))) (interior (tile true (24, 0, 0))) := by
