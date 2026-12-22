@@ -20,7 +20,8 @@ project:
     and 4 at a piece take only six sets of values, decided by the letters of
     the four planes nearest the piece; and the triangles
     in a layer plane meet whole triangles at h planes and lie inside pentagons
-    at c planes. All of this holds for one-sided and for two-sided words (one
+    at c planes, each pentagon meeting the faces across the plane in the shares
+    1/7 and 6/7 of its area. All of this holds for one-sided and for two-sided words (one
     letter for every plane, e.g. the bi-infinite Fibonacci word). The
     walk counts of the contact network thus depend on the stacking within two
     steps, whereas on diamond's own bond network the closed walks and closed
@@ -55,7 +56,7 @@ sources:
     relationship: "formalizes"
     note: >-
       Propositions 1, 3, 4 and Theorems 2 and 5 are formalised (Proposition 3
-      as set statements: the shares of face areas are not); the number sequences of Section 6 beyond the terms given by
+      with its areas for the words of the paper's construction); the number sequences of Section 6 beyond the terms given by
       Proposition 4 are not. The statements, their explanation and the proof
       account are also in this repository (README.md).
     license: "CC-BY-SA-4.0"
@@ -149,8 +150,11 @@ status:
     distance 2 and the closed walks of lengths 3 and 4 (prop4_b, prop4_c_local,
     prop4_c_own_h, prop4_c_own_c, prop4_c_regular); Proposition 3 as set
     statements (prop3_h: at h planes the triangles meet whole; prop3_c: at c
-    planes a triangle lies inside the face across the plane). The same for
-    every two-sided word (two_sided_rule, two_sided_extends, window_copy,
+    planes a triangle lies inside the face across the plane) and its areas
+    (prop3_shares_lo, prop3_shares_up: a pentagon face meets the faces across
+    the plane in the shares 1/7 and 6/7; prop3_seven: a pentagon has the area
+    of seven triangles; areas in the coordinates (y, z) of the plane). The
+    same, without the areas, for every two-sided word (two_sided_rule, two_sided_extends, window_copy,
     word_tiling2, four_bonds2, hexagons2, corners2, letters_across2,
     letters_inside2, prop3_h2, prop3_c2, ten_neighbours2, prop4_b2,
     prop4_c_local2, prop4_c_own_h2, prop4_c_own_c2, prop4_c_regular2).
@@ -167,8 +171,8 @@ status:
     at the vectors of 12 times the fcc lattice cover space with pairwise
     disjoint interiors (three_tiling), the two orientations differ
     (two_orientations), and a copy shifted by one unit overlaps
-    (shift_control). Not formalised: the areas and area shares (1/7, 6/7) of
-    Proposition 3; the number sequences of Section 6 beyond the terms at
+    (shift_control). Not formalised: the area statements of Proposition 3 for
+    two-sided words; the number sequences of Section 6 beyond the terms at
     distance 1 and 2 and walk lengths 3 and 4 given by Proposition 4; the
     dihedral angles in the proof of Theorem 5; the paper's
     computer checks and searches, which the Lean proofs replace for the
@@ -242,7 +246,7 @@ review:
     window too small, h and c swapped across a plane, the far plane's side
     swapped in Proposition 4 (c), and whole triangles claimed at a c plane each
     make the proofs fail. Five changed Challenge statements (five bonds, a
-    wrong value in Proposition 4 (b), the inclusion reversed in Proposition 3,
+    wrong value in Proposition 4 (b), the inclusion reversed in Proposition 3, the share 2/7 instead of 1/7,
     h and c swapped across a plane, slab 0 claimed fixed) are rejected by the
     comparator, as are three for Theorem 5 (25 edges, the corners cut at a
     quarter, the two copies of a period claimed translates, the volume 1729);
@@ -288,7 +292,7 @@ alignment:
       lean: "HeptaStacking.prop3_h"
       module: "Challenge"
       status: "proved"
-      note: "With prop3_c. Set statements; the area shares are not formalised."
+      note: "With prop3_c (set statements) and prop3_shares_lo, prop3_shares_up, prop3_seven (areas, in the coordinates (y, z) of the plane)."
     - source: "#127 Theorem 2 (c)"
       lean: "HeptaStacking.corners"
       module: "Challenge"

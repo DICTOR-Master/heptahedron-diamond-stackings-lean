@@ -34,6 +34,9 @@ diamond network.
 * Proposition 3 (`prop3_h`, `prop3_c`): in a layer plane (`faceIn`: the points of a piece in the plane `x - y - z = 4m`)
   the triangle of a piece meets the face of the piece touching it across the plane: whole (the same set) at an h plane, inside
   it at a c plane.
+  Areas (`planeArea`: in the coordinates `(y, z)` of the plane): a pentagon face meets the faces across the plane in the
+  shares `1/7` and `6/7` of its area (`prop3_shares_lo`, `prop3_shares_up`) and has the area of seven triangles
+  (`prop3_seven`).
 * Proposition 4: in the contact network (`contactGraph`: pieces joined when they touch along a positive area) every piece has
   ten neighbours (`ten_contacts`, `ten_neighbours`); the number of pieces at distance 2 and the numbers of closed walks of
   lengths 3 and 4 (`counts`) take only six sets of values (`prop4_b`), decided by the letters of the four planes nearest the
@@ -478,6 +481,49 @@ theorem prop3_c (w : ℕ → Bool) (M : ℕ → P) (hM : axesOK w M) (m : ℤ) (
         faceIn w M t false m ⊆ faceIn w M t' κ' m) := by
   simp only [faceIn_eq, pieceSet_eq]
   exact DictoStacking.prop3_c w M hM m hm ht
+
+/-- The area of a set in the plane `x - y - z = 4m`, measured in the coordinates `(y, z)` of the plane (the point
+`(4m + y + z, y, z)`); the true area is `√3` times it, so shares of areas are the same. -/
+noncomputable def planeArea (m : ℤ) (S : Set P) : ENNReal :=
+  MeasureTheory.volume ((fun q : ℝ × ℝ => (4 * (m : ℝ) + q.1 + q.2, q.1, q.2)) ⁻¹' S)
+
+/-- **Proposition 3, shares below the plane.** The pentagon face of an `H0` piece of layer `m` in its top plane meets the faces
+there of the pieces touching it across the plane in the shares `1/7` and `6/7` of its area: both occur, and no other. -/
+theorem prop3_shares_lo (w : ℕ → Bool) (M : ℕ → P) (hM : axesOK w M) (m : ℤ) {t : ℤ × ℤ × ℤ} (ht : t ∈ fcc)
+    (hidx : idx t = m) :
+    (∃ t' ∈ fcc, ∃ κ' : Bool, idx t' = m + 1 ∧ touches (pieceSet w M t false) (pieceSet w M t' κ') ∧
+      planeArea m (faceIn w M t false m ∩ faceIn w M t' κ' m) / planeArea m (faceIn w M t false m) = 1 / 7) ∧
+    (∃ t' ∈ fcc, ∃ κ' : Bool, idx t' = m + 1 ∧ touches (pieceSet w M t false) (pieceSet w M t' κ') ∧
+      planeArea m (faceIn w M t false m ∩ faceIn w M t' κ' m) / planeArea m (faceIn w M t false m) = 6 / 7) ∧
+    ∀ t' ∈ fcc, ∀ κ' : Bool, idx t' = m + 1 → touches (pieceSet w M t false) (pieceSet w M t' κ') →
+      planeArea m (faceIn w M t false m ∩ faceIn w M t' κ' m) / planeArea m (faceIn w M t false m) = 1 / 7 ∨
+      planeArea m (faceIn w M t false m ∩ faceIn w M t' κ' m) / planeArea m (faceIn w M t false m) = 6 / 7 := by
+  simp only [faceIn_eq, pieceSet_eq]
+  exact DictoStacking.prop3_shares_lo w M hM m ht hidx
+
+/-- **Proposition 3, shares above the plane.** The pentagon face of an `HI0` piece of layer `m + 1` in its bottom plane meets
+the faces there of the pieces touching it across the plane in the shares `1/7` and `6/7` of its area: both occur, and no
+other. -/
+theorem prop3_shares_up (w : ℕ → Bool) (M : ℕ → P) (hM : axesOK w M) (m : ℤ) {t : ℤ × ℤ × ℤ} (ht : t ∈ fcc)
+    (hidx : idx t = m + 1) :
+    (∃ t' ∈ fcc, ∃ κ' : Bool, idx t' = m ∧ touches (pieceSet w M t true) (pieceSet w M t' κ') ∧
+      planeArea m (faceIn w M t true m ∩ faceIn w M t' κ' m) / planeArea m (faceIn w M t true m) = 1 / 7) ∧
+    (∃ t' ∈ fcc, ∃ κ' : Bool, idx t' = m ∧ touches (pieceSet w M t true) (pieceSet w M t' κ') ∧
+      planeArea m (faceIn w M t true m ∩ faceIn w M t' κ' m) / planeArea m (faceIn w M t true m) = 6 / 7) ∧
+    ∀ t' ∈ fcc, ∀ κ' : Bool, idx t' = m → touches (pieceSet w M t true) (pieceSet w M t' κ') →
+      planeArea m (faceIn w M t true m ∩ faceIn w M t' κ' m) / planeArea m (faceIn w M t true m) = 1 / 7 ∨
+      planeArea m (faceIn w M t true m ∩ faceIn w M t' κ' m) / planeArea m (faceIn w M t true m) = 6 / 7 := by
+  simp only [faceIn_eq, pieceSet_eq]
+  exact DictoStacking.prop3_shares_up w M hM m ht hidx
+
+/-- **Proposition 3, a pentagon has the area of seven triangles.** The top face of the `H0` piece of a core lattice vector of
+layer `m` (a pentagon) has seven times the area of the top face of its `HI0` piece (a triangle), and the bottom face of the
+`HI0` piece of layer `m + 1` (a pentagon) seven times that of its `H0` piece (a triangle). -/
+theorem prop3_seven (w : ℕ → Bool) (M : ℕ → P) (hM : axesOK w M) (m : ℤ) {t : ℤ × ℤ × ℤ} (ht : t ∈ fcc) :
+    (idx t = m → planeArea m (faceIn w M t false m) = 7 * planeArea m (faceIn w M t true m)) ∧
+    (idx t = m + 1 → planeArea m (faceIn w M t true m) = 7 * planeArea m (faceIn w M t false m)) := by
+  simp only [faceIn_eq, pieceSet_eq]
+  exact DictoStacking.prop3_seven w M hM m ht
 
 /-! ## Two-sided words: every bi-infinite stacking
 

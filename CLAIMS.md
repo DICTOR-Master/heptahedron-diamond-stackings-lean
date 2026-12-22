@@ -9,6 +9,7 @@ A word is one-sided (`w : ℕ → Bool`, the planes `m ≤ 0` c; finite words in
 - Theorem 2 (b), every core has four bonded cores, across every bond the facing hexagons coincide, the bonds across a plane are eclipsed at h and staggered at c, bonds inside a layer are staggered :: structure :: four_bonds, hexagons, letters_across, letters_inside, piece_offsets :: quantified over every one-sided word whose axes are diamond bonds crossing their planes (`axesOK`, as in the paper's construction) and every core; piece_offsets checks the offset tables against the piece
 - Theorem 2 (c), every corner of a small tetrahedron is a corner of exactly one other :: structure :: corners :: quantified over every word with `axesOK` and every piece
 - Proposition 3, at an h plane the triangles meet whole; at a c plane a triangle lies inside the face across the plane :: structure :: prop3_h, prop3_c :: set statements for every word with `axesOK`, every piece and every plane of it
+- Proposition 3, a pentagon face meets the faces across the plane in the shares 1/7 and 6/7 of its area (both occur, no other), and a pentagon has the area of seven triangles :: structure :: prop3_shares_lo, prop3_shares_up, prop3_seven :: for every word with `axesOK`, every piece and every plane of it; areas measured in the coordinates (y, z) of the plane, a constant multiple of the true area
 - Proposition 4 (a), every piece touches exactly ten pieces in every stacking :: structure :: ten_contacts, ten_neighbours :: quantified over every word with `axesOK` and every piece (touching along a positive area)
 - Proposition 4 (b), the pieces at distance 2 and the closed walks of lengths 3 and 4 take only six sets of values :: structure :: prop4_b :: quantified over every word with `axesOK` and every piece
 - Proposition 4 (c), the letters of the four nearest planes decide the set; an h among a piece's own planes excludes the regular set; own planes c give the regular set or one other, decided by the next plane; both pieces at a lattice vector are regular exactly when the four planes are c :: structure :: prop4_c_local, prop4_c_own_h, prop4_c_own_c, prop4_c_regular :: quantified over every word with `axesOK` and every piece
@@ -20,8 +21,8 @@ A word is one-sided (`w : ℕ → Bool`, the planes `m ≤ 0` c; finite words in
 - Theorem 5 (b), copies of the solid fill space: a periodic tiling with two copies, in two orientations, in each period :: construction :: three_tiling, two_orientations :: the copies at every vector of the period lattice (12 times the fcc lattice) in the two orientations cover space, any two with distinct indices have disjoint interiors, each is a rigid motion of the solid; the two orientations are not translates
 - Theorem 5, the paper's control: the model with one copy shifted by one unit overlaps :: impossibility :: shift_control :: an explicit point interior to the shifted copy and to a copy of the tiling
 
-Not formalised (stated in the paper with their own proofs or as computations): the areas and area shares 1/7 and 6/7 of
-Proposition 3 (the library has shoelace areas of certified vertex cycles, not measures); the number sequences of Section 6
+Not formalised (stated in the paper with their own proofs or as computations): the area statements of Proposition 3 for
+two-sided words (proved for the words of the paper's construction); the number sequences of Section 6
 beyond the terms at distance 1 and 2 and walk lengths 3 and 4; the dihedral angles
 in the proof of Theorem 5 (a); the reading of the integer face data as the faces and edges of a polytope; the paper's computer checks and
 searches (all words of 8 letters, long words, the periodic stackings counted from a neighbour rule, the search of 36,675

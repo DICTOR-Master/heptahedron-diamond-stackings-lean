@@ -18,3 +18,6 @@ public import DictoStacking.TwoSided
 public import DictoStacking.ThreeSolid
 public import DictoStacking.VolTet
 public import DictoStacking.ThreeVol
+public import DictoStacking.AreaPoly
+public import DictoStacking.FaceArea
+public import DictoStacking.Prop3Area

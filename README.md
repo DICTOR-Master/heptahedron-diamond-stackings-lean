@@ -47,7 +47,12 @@ tiles space by the lattice `fcc`; the cores sit on the diamond network.
 * **The faces in a layer plane** (`prop3_h`, `prop3_c`, Proposition 3). `faceIn` is the set of points of a piece in a plane
   `x - y - z = 4m`. An `HI0` piece has a triangle in its top plane and an `H0` piece in its bottom plane. At an h plane that
   face is exactly the face there of the piece touching it across the plane (the triangles meet whole); at a c plane it lies
-  inside that face (the triangle lies on the pentagon); in both cases such a piece exists.
+  inside that face (the triangle lies on the pentagon); in both cases such a piece exists. Areas (`prop3_shares_lo`,
+  `prop3_shares_up`, `prop3_seven`): `planeArea m S` is the area of `S` in the plane `x - y - z = 4m` measured in the
+  coordinates `(y, z)` of the plane (the true area is `√3` times it, so shares are unchanged). The pentagon face of an `H0`
+  piece in its top plane, and of an `HI0` piece in its bottom plane, meets the faces there of the pieces touching it across
+  the plane in the shares `1/7` and `6/7` of its area, both occurring and no other; and it has seven times the area of the
+  triangle face of the other piece of the same core lattice vector in that plane.
 * **The contact network hears the four nearest planes** (Proposition 4 (b), (c)). In the contact network (`contactGraph`, a
   `SimpleGraph` on the pieces) every piece has ten neighbours (`ten_neighbours`). The number of pieces at network distance 2 and
   the numbers of closed walks of lengths 3 and 4 at a piece (`counts`) are one of `(33, 18, 334)` (the regular tiling's),
@@ -92,7 +97,7 @@ tiles space by the lattice `fcc`; the cores sit on the diamond network.
 | Theorem 2 (a) | `word_tiling` (with `rot_axis`, `f2_rot`, `sq_rot`, `rot_six`, `rot_three_ne`) |
 | Theorem 2 (b) | `four_bonds`, `hexagons`, `letters_across`, `letters_inside` |
 | Theorem 2 (c) | `corners` |
-| Proposition 3 | `prop3_h`, `prop3_c` |
+| Proposition 3 | `prop3_h`, `prop3_c` (set statements), `prop3_shares_lo`, `prop3_shares_up`, `prop3_seven` (areas) |
 | Proposition 4 (a) | `ten_contacts`, `ten_neighbours` |
 | Proposition 4 (b) | `prop4_b` |
 | Proposition 4 (c) | `prop4_c_local`, `prop4_c_own_h`, `prop4_c_own_c`, `prop4_c_regular` |
@@ -114,9 +119,8 @@ bond crossing its plane (`axesOK`, `axesOK2`).
 
 **Not formalised** (the paper's other content):
 
-* the areas in Proposition 3: that a pentagon has the area of seven triangles and the shares 1/7 and 6/7 (the entry proves the
-  set statements, whole triangles at h planes and a triangle inside the face across the plane at c planes; in the library the
-  shares are shoelace areas of certified vertex cycles, not measures);
+* the area statements of Proposition 3 for two-sided words (the entry proves them for the words of the paper's construction,
+  one letter for each plane above the first; the set statements are proved for both);
 * the number sequences of Section 6 beyond Proposition 4 (pieces at distance n and closed walks of length n for n up to 14): of
   their terms only those at distance 1 and 2 and walk lengths 3 and 4 are proved here, for every stacking, through
   `ten_neighbours`, `prop4_b` and, for the regular tiling, `prop4_c_regular` (33, 18, 334);
@@ -188,7 +192,13 @@ the piece and of its neighbours; the model's counts for the 16 letter patterns a
 Faces: `FaceShare` (generated: the faces of the reference pieces in the two reference planes, as half-planes in the plane, with
 certified vertex cycles, shoelace shares and Farkas certificates for the set claims), `FaceWord` (the face of every piece of
 every word in each of its planes is the image of a reference face under a frame and a translation inside the plane, the same map
-for the pieces touching it across the plane). Two-sided words: `TwoSided` (the motions `G2`, Theorem 2 (a) from the general
+for the pieces touching it across the plane), `AreaPoly` (the area of a triangle of `ℝ × ℝ` is `|det| / 2`, the standard
+triangle and its mirror image filling the unit square; a polygon covered by triangles with corners in it, any two separated by
+a line, has the sum of their areas), `FaceArea` (generated: each pentagon face, its two parts across the plane and the
+triangle face, triangulated from a corner, with separating lines and a decision tree giving each point its triangle and
+barycentric weights; areas 126, 18 and 108 in coordinates ×6), `Prop3Area` (the layer maps are affine, so in the coordinates
+`(y, z)` the map from a reference window to the plane multiplies every area by one positive finite constant; the shares and the
+ratio seven are those of the reference faces). Two-sided words: `TwoSided` (the motions `G2`, Theorem 2 (a) from the general
 slab theorem; the window lemma `window`: for `m ≥ 1 - K` the motion of slab `m` is `Psi` after the motion of slab `m + K` of the
 one-sided word `uK w K`, by induction over the slabs with the same rule at every plane; then each one-sided theorem is read in the
 window `K = Kof j ≥ 5 - j` around the layer `j` it speaks of: the pieces, bonds, faces and contacts it involves lie within two
@@ -212,14 +222,14 @@ plane with the two on its two sides, so they overlap in a null set; the determin
 
 ## Files
 
-- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 61 compared theorems; read this
+- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 64 compared theorems; read this
   first.
 - `Solution.lean`: the same definitions and statements with proofs, each transferred from the library by definitional
   unfolding (for the contact network, `contactGraph_eq`).
 - `DictoStacking/`: the proof library (Stacking, Bonds, Hexagons, Reduction, Compose, ContactGeom, ContactRef, ContactRule,
-  ContactTen, ContactWalk, ContactBall, ContactCount, FaceShare, FaceWord, TwoSided, ThreeDefs, ThreeGen, ThreeSolid, VolTet, ThreeVol).
-  `ContactRef`, `FaceShare`, `ThreeGen` and `ThreeVol` are generated tables with certificates; Lean re-checks every certificate.
-- `comparator.json`: the 61 compared theorems and the permitted axioms.
+  ContactTen, ContactWalk, ContactBall, ContactCount, FaceShare, FaceWord, TwoSided, ThreeDefs, ThreeGen, ThreeSolid, VolTet, ThreeVol, AreaPoly, FaceArea,
+  Prop3Area). `ContactRef`, `FaceShare`, `ThreeGen`, `ThreeVol` and `FaceArea` are generated tables with certificates; Lean re-checks every certificate.
+- `comparator.json`: the 64 compared theorems and the permitted axioms.
 - `CLAIMS.md`: every claim of the paper and the theorems that prove it.
 - `formalization.yaml`: metadata (v0.4).
 
@@ -240,14 +250,15 @@ Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. `scripts/verify
 Controls. Changed Challenge statements are rejected by the comparator: five bonds instead of four, a wrong value in the six
 sets of Proposition 4 (b), at a c plane the face across the plane claimed inside the triangle, h and c swapped across a plane
 (two-sided words), slab 0 instead of slab 1 claimed fixed, and for Theorem 5 25 edges instead of 24, the corners cut at a
-quarter instead of a third, the two copies of a period claimed translates of each other, and the volume 1729 instead of 1728. In Lean, `shift_control` proves
+quarter instead of a third, the two copies of a period claimed translates of each other, the volume 1729 instead of 1728, and for Proposition 3 the share 2/7 instead of 1/7. In Lean, `shift_control` proves
 that the model with one copy shifted by one unit overlaps. Changed library statements fail to compile: the letters
 swapped, five bonds, the hexagonal window for every plane, an unpaired corner, a hexagon of four vertices, inside-layer bonds
 eclipsed, and axes that are not crossing bonds; for Proposition 3, the c triangle claimed equal to the pentagon, a wrong
 partner, the h pentagon claimed whole, the partners read with the bottom rule and the wrong plane; for two-sided words, the
 layers below not turned back (turned forward), the letter below read one plane off, the window's letters shifted by one, a
 window too small, the far plane's side swapped in Proposition 4 (c), and whole triangles claimed at a c plane; for the volume,
-a wrong determinant total and a separating plane moved by one.
+a wrong determinant total and a separating plane moved by one; for the areas of Proposition 3, the share 2/7, a pentagon
+of area 127 and a wrong triangulation total.
 
 Resources. Measured on a fresh clone: clean build plus the comparator with all three kernels take about 15 minutes on 16 cores, peak 21.7 GB, within the Palomar runner (16 cores, 32 GB). The independent kernel con-ron needs about 18.9 GB for this entry whatever the number of workers, so it cannot run on a 16 GB machine such as the free GitHub runner; there the comparator job is expected to fail for memory, not for a mismatch.
 
