@@ -22,7 +22,7 @@ A word is one-sided (`w : ℕ → Bool`, the planes `m ≤ 0` c; finite words in
 - Theorem 5, the paper's control: the model with one copy shifted by one unit overlaps :: impossibility :: shift_control :: an explicit point interior to the shifted copy and to a copy of the tiling
 
 Not formalised (stated in the paper with their own proofs or as computations): the area statements of Proposition 3 for
-two-sided words (proved for the words of the paper's construction); the number sequences of Section 6
+two-sided words (proved for the words of the paper's construction); in Proposition 3, which face takes which share (in a c plane the triangle 1/7 and a pentagon 6/7, in an h plane two pentagons) and that exactly one piece takes each share: the entry proves that both shares occur and no other; the number sequences of Section 6
 beyond the terms at distance 1 and 2 and walk lengths 3 and 4; the dihedral angles
 in the proof of Theorem 5 (a); the reading of the integer face data as the faces and edges of a polytope; the paper's computer checks and
 searches (all words of 8 letters, long words, the periodic stackings counted from a neighbour rule, the search of 36,675

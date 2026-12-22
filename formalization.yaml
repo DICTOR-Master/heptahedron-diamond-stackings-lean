@@ -34,7 +34,7 @@ project:
     corners, with a nine-sided face, an equilateral triangle, three regular
     hexagons, six right triangles and 24 edges, of volume 2 sqrt 2 / 27 at
     edge 1; its copies in two orientations,
-    two in each period of 12 times the fcc lattice, tile space. This formalises
+    two in each period of 12 times the fcc lattice of integer vectors with even coordinate sum (6 times this entry's `fcc`, the paper's 6 times; determinant 3456 = 2 × 1728), tile space. This formalises
     Propositions 1, 3, 4 and Theorems 2 and 5 of DICTO's paper #127.
   authors:
     - "DICTO"
@@ -168,11 +168,11 @@ status:
     face_right, face_hexagon, edge_count); its volume, 1728 in the model
     and 2 sqrt 2 / 27 at edge 1 (three_solid_volume, three_solid_volume_unit);
     (b) its copies in two orientations
-    at the vectors of 12 times the fcc lattice cover space with pairwise
+    at the vectors of 12 times the fcc lattice of integer vectors with even coordinate sum (6 times this entry's `fcc`, the paper's 6 times; determinant 3456 = 2 × 1728) cover space with pairwise
     disjoint interiors (three_tiling), the two orientations differ
     (two_orientations), and a copy shifted by one unit overlaps
     (shift_control). Not formalised: the area statements of Proposition 3 for
-    two-sided words; the number sequences of Section 6 beyond the terms at
+    two-sided words; in Proposition 3, which face takes which share (in a c plane the triangle 1/7 and a pentagon 6/7, in an h plane two pentagons) and that exactly one piece takes each share: the entry proves that both shares occur and no other; the number sequences of Section 6 beyond the terms at
     distance 1 and 2 and walk lengths 3 and 4 given by Proposition 4; the
     dihedral angles in the proof of Theorem 5; the paper's
     computer checks and searches, which the Lean proofs replace for the
@@ -245,10 +245,10 @@ review:
     back, the letter below read one plane off, the window's letters shifted, a
     window too small, h and c swapped across a plane, the far plane's side
     swapped in Proposition 4 (c), and whole triangles claimed at a c plane each
-    make the proofs fail. Five changed Challenge statements (five bonds, a
+    make the proofs fail. Six changed Challenge statements (five bonds, a
     wrong value in Proposition 4 (b), the inclusion reversed in Proposition 3, the share 2/7 instead of 1/7,
     h and c swapped across a plane, slab 0 claimed fixed) are rejected by the
-    comparator, as are three for Theorem 5 (25 edges, the corners cut at a
+    comparator, as are four for Theorem 5 (25 edges, the corners cut at a
     quarter, the two copies of a period claimed translates, the volume 1729);
     a wrong determinant total and a moved separating plane make the volume
     proof fail; shift_control

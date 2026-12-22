@@ -82,7 +82,7 @@ tiles space by the lattice `fcc`; the cores sit on the diamond network.
   triangles (`face_right`), and it has 24 edges (`edge_count`, pairs of corners on two common faces); its volume is `1728` in
   the model and `2√2/27` at edge 1 (`three_solid_volume`, `three_solid_volume_unit`; `1728 = 2√2/27 × (18√2)³`). (b) Its copies
   `tile k t`, in two orientations `k` (half turns about the `z`-axis and about `(1, -1, 0)`, then a translation) at the vectors
-  `t` of 12 times the fcc lattice, cover space and have pairwise disjoint interiors (`three_tiling`); the two copies of a period
+  `t` of 12 times the fcc lattice of integer vectors with even coordinate sum (6 times this entry's `fcc`, the paper's 6 times; determinant 3456 = 2 × 1728), cover space and have pairwise disjoint interiors (`three_tiling`); the two copies of a period
   are not translates of each other (`two_orientations`). Control: a copy shifted by one unit overlaps a copy of the tiling
   (`shift_control`).
 * **The offset tables** (`piece_offsets`). Points of a piece are given by integer offsets from its core centre (coordinates
@@ -121,6 +121,7 @@ bond crossing its plane (`axesOK`, `axesOK2`).
 
 * the area statements of Proposition 3 for two-sided words (the entry proves them for the words of the paper's construction,
   one letter for each plane above the first; the set statements are proved for both);
+* in Proposition 3, which face takes which share (in a c plane the triangle 1/7 and a pentagon 6/7, in an h plane two pentagons) and that exactly one piece takes each share: the entry proves that both shares occur and no other;
 * the number sequences of Section 6 beyond Proposition 4 (pieces at distance n and closed walks of length n for n up to 14): of
   their terms only those at distance 1 and 2 and walk lengths 3 and 4 are proved here, for every stacking, through
   `ten_neighbours`, `prop4_b` and, for the regular tiling, `prop4_c_regular` (33, 18, 334);
@@ -230,7 +231,7 @@ plane with the two on its two sides, so they overlap in a null set; the determin
   ContactTen, ContactWalk, ContactBall, ContactCount, FaceShare, FaceWord, TwoSided, ThreeDefs, ThreeGen, ThreeSolid, VolTet, ThreeVol, AreaPoly, FaceArea,
   Prop3Area). `ContactRef`, `FaceShare`, `ThreeGen`, `ThreeVol` and `FaceArea` are generated tables with certificates; Lean re-checks every certificate.
 - `comparator.json`: the 64 compared theorems and the permitted axioms.
-- `CLAIMS.md`: every claim of the paper and the theorems that prove it.
+- `CLAIMS.md`: the claims formalised here and the theorems that prove each; what is not formalised is listed at its end.
 - `formalization.yaml`: metadata (v0.4).
 
 ## Build and check
