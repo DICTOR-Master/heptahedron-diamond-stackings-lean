@@ -54,6 +54,10 @@ config["external_kernels"] = {
     "nanoda": [f"{prefix}/bin/nanoda_bin"],
     "con-ron": [f"{prefix}/bin/con-ron"],
 }
+# CON_RON_JOBS (optional, for small machines): run con-ron with that many jobs; its peak on this entry is about 19 GB.
+import os
+if os.environ.get("CON_RON_JOBS"):
+    config["external_kernels"]["con-ron"].append(f"--jobs={int(os.environ['CON_RON_JOBS'])}")
 pathlib.Path(destination).write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
 PY
 

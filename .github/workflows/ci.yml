@@ -84,9 +84,26 @@ jobs:
           persist-credentials: false
       - name: Check Lean source requirements before builds
         run: python3 scripts/check-lean-sources.py
+      - name: Give the Lean build memory headroom
+        # Built side by side, the library's heavy modules (the generated tables) can starve a 16 GB runner, which then loses
+        # contact. Swap goes on the larger disk when there is one.
+        run: |
+          sudo sysctl -w vm.overcommit_memory=1
+          if [ -d /mnt ] && [ "$(df --output=avail -BG /mnt | tail -1 | tr -dc 0-9)" -gt 45 ]; then SW=/mnt/leanbuild.swap; SZ=40G; else SW=/leanbuild.swap; SZ=24G; fi
+          sudo fallocate -l $SZ $SW
+          sudo chmod 600 $SW
+          sudo mkswap $SW
+          sudo swapon $SW
+          free -g
+          df -h / /mnt || true
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
-          build: true
+          build: false
+      - name: Build the library one module at a time
+        # lake build takes no -j flag; building module by module (in file order) keeps at most one heavy module in memory.
+        run: |
+          for f in DictoStacking/*.lean; do m=$(echo "${f%.lean}" | tr / .); echo "== $m"; lake build "$m"; done
+          lake build
 
   docs:
     name: Build API documentation
@@ -106,10 +123,11 @@ jobs:
         # memory)" when Lake started its many source-link processes; extra swap and memory overcommit let those start.
         run: |
           sudo sysctl -w vm.overcommit_memory=1
-          sudo fallocate -l 16G /docbuild.swap
-          sudo chmod 600 /docbuild.swap
-          sudo mkswap /docbuild.swap
-          sudo swapon /docbuild.swap
+          if [ -d /mnt ] && [ "$(df --output=avail -BG /mnt | tail -1 | tr -dc 0-9)" -gt 45 ]; then SW=/mnt/docbuild.swap; SZ=40G; else SW=/docbuild.swap; SZ=24G; fi
+          sudo fallocate -l $SZ $SW
+          sudo chmod 600 $SW
+          sudo mkswap $SW
+          sudo swapon $SW
           free -g
       - name: Build doc-gen4 output
         working-directory: docbuild
@@ -144,5 +162,25 @@ jobs:
           sudo apt-get update -qq >/dev/null
           sudo apt-get install -y -qq bubblewrap >/dev/null
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Give the comparator memory headroom
+        # The comparator builds the library and runs three kernels (con-ron about 19 GB on this entry); extra swap and
+        # memory overcommit keep the runner from being starved.
+        run: |
+          sudo sysctl -w vm.overcommit_memory=1
+          if [ -d /mnt ] && [ "$(df --output=avail -BG /mnt | tail -1 | tr -dc 0-9)" -gt 45 ]; then SW=/mnt/comparator.swap; SZ=40G; else SW=/comparator.swap; SZ=24G; fi
+          sudo fallocate -l $SZ $SW
+          sudo chmod 600 $SW
+          sudo mkswap $SW
+          sudo swapon $SW
+          free -g
+          df -h / /mnt || true
+      - name: Build the library one module at a time
+        # Built here one after the other (in file order), the comparator finds the modules already built and never holds
+        # two heavy modules at once.
+        run: |
+          for f in DictoStacking/*.lean; do m=$(echo "${f%.lean}" | tr / .); echo "== $m"; lake build "$m"; done
+          lake build
       - name: Run the toolchain's lake comparator
+        env:
+          CON_RON_JOBS: "1"
         run: ./scripts/verify-comparator.sh

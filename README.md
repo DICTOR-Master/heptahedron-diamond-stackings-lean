@@ -1,10 +1,11 @@
 # The regular heptahedron in every diamond stacking, in Lean
 
-A Lean 4 / Mathlib formalisation of **Propositions 1, 3, 4 and Theorem 2 of DICTO's paper #127**, *One Piece in Every Diamond Stacking*
+A Lean 4 / Mathlib formalisation of **Propositions 1, 3, 4 and Theorems 2 and 5 of DICTO's paper #127**, *One Piece in Every Diamond Stacking*
 (Version 1, 4 December 2026, DICTO DOI: [10.5281/zenodo.24816786](https://doi.org/10.5281/zenodo.24816786)): the heptahedron cut from the regular tetrahedron builds every stacking of diamond, cubic and hexagonal layers in any
 order, with every bond a whole shared hexagon; and in every stacking the walk counts of the pieces' contact network depend on the
 letters of the planes near each piece, which on the bond network of diamond itself they do not. Words may be one-sided or two-sided (one letter for every
-plane, e.g. the bi-infinite Fibonacci word).
+plane, e.g. the bi-infinite Fibonacci word). And three heptahedra of the triangular bipyramid make one convex solid with
+11 faces that fills space by itself (Theorem 5).
 
 **Known, new, and the question answered.** The piece is known: it is half of a rhombohedron cut by a plane through its centre,
 a type of space-filling heptahedron in Goldberg's list (1978, type 7-XVII; Goldberg 1977 for the halves of rhombohedra), noted
@@ -15,7 +16,9 @@ whole across three of the four sets of planes (Proposition 1); turning everythin
 gives, for every word in c and h, a tiling by this one piece whose cores are the diamond-type network of that stacking, with
 every bond a whole shared hexagon (Theorem 2); the letter of a plane shows where the cut triangles meet (Proposition 3); and in
 every stacking each piece touches exactly ten pieces, its counts at distance 2 and its closed walks of lengths 3 and 4 take
-only six sets of values, and the letters of the four planes nearest the piece decide which (Proposition 4). Question answered
+only six sets of values, and the letters of the four planes nearest the piece decide which (Proposition 4); and the three
+heptahedra of the triangular bipyramid round one apex (pieces of the kind of DICTO's #126, cut from the bipyramid's centre) form
+a convex solid with 11 faces, 15 corners and 24 edges that tiles space with two copies in each period (Theorem 5). Question answered
 (DICTO's): does one heptahedron make a proper stacking of diamond, and for which stackings? For every stacking.
 
 Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude Code, Opus); see `formalization.yaml`,
@@ -63,6 +66,19 @@ tiles space by the lattice `fcc`; the cores sit on the diamond network.
   Proposition 3 and Proposition 4 speaks of a few layers around one place, so it holds for every two-sided word:
   `word_tiling2`, `four_bonds2`, `hexagons2`, `corners2`, `letters_across2`, `letters_inside2`, `prop3_h2`, `prop3_c2`,
   `ten_neighbours2`, `prop4_b2`, `prop4_c_local2`, `prop4_c_own_h2`, `prop4_c_own_c2`, `prop4_c_regular2`.
+* **Three heptahedra, one convex solid that fills space** (Theorem 5). In the integer model of the paper's proof (the
+  bipyramid's tetrahedron with apex `N = (9, 9, 9)` and base corners `A₀ = (9, -9, -9)`, `A₁ = (-9, 9, -9)`, `A₂ = (-9, -9, 9)`,
+  edge `18√2`, centre `O = (-3, -3, -3)`; `bip_model`), `hepta k` is the cone from `O` over the face `A_k A_(k+1) N` with its
+  three face corners cut a third of the way along the edges, and `threeSolid` the union of the three, left in place. (a) It is
+  the intersection of eleven half-spaces (`three_solid_eq`), convex (`three_solid_convex`), the three heptahedra have pairwise
+  disjoint interiors (`hepta_disjoint`); it is the convex hull of fifteen corners (`three_solid_hull`), which are exactly its
+  extreme points (`three_solid_extreme`, `corners_int`); its eleven faces (`solidH_faces`, `faces_valid`, `face_sizes`) are a
+  nine-sided face, an equilateral triangle (`face_equilateral`), three regular hexagons (`face_hexagon`) and six right
+  triangles (`face_right`), and it has 24 edges (`edge_count`, pairs of corners on two common faces). (b) Its copies
+  `tile k t`, in two orientations `k` (half turns about the `z`-axis and about `(1, -1, 0)`, then a translation) at the vectors
+  `t` of 12 times the fcc lattice, cover space and have pairwise disjoint interiors (`three_tiling`); the two copies of a period
+  are not translates of each other (`two_orientations`). Control: a copy shifted by one unit overlaps a copy of the tiling
+  (`shift_control`).
 * **The offset tables** (`piece_offsets`). Points of a piece are given by integer offsets from its core centre (coordinates
   ×6); the 12 core vertices are the points at one and two thirds of the tetrahedron's edges, the small tetrahedron's corners
   are `O` and the `Xᵢ/3`, and each lies in the piece.
@@ -83,6 +99,11 @@ tiles space by the lattice `fcc`; the cores sit on the diamond network.
 | Theorem 2, two-sided words | `word_tiling2`, `four_bonds2`, `hexagons2`, `corners2`, `letters_across2`, `letters_inside2` |
 | Proposition 3, two-sided words | `prop3_h2`, `prop3_c2` |
 | Proposition 4, two-sided words | `ten_neighbours2`, `prop4_b2`, `prop4_c_local2`, `prop4_c_own_h2`, `prop4_c_own_c2`, `prop4_c_regular2` |
+| Theorem 5, the model (proof of (b)) | `bip_model` |
+| Theorem 5 (a): convex union, disjoint interiors | `three_solid_eq`, `three_solid_convex`, `hepta_disjoint` |
+| Theorem 5 (a): 11 faces, 15 corners, 24 edges | `three_solid_hull`, `three_solid_extreme`, `corners_int`, `solidH_faces`, `faces_valid`, `face_sizes`, `face_equilateral`, `face_right`, `face_hexagon`, `edge_count` |
+| Theorem 5 (b) | `three_tiling`, `two_orientations` |
+| Theorem 5, the shifted copy (the paper's control) | `shift_control` |
 
 **Scope.** Every statement above holds for every one-sided word (`w : ℕ → Bool`, the planes `m ≤ 0` c; finite words
 included) and, in the theorems ending in `2`, for every two-sided word (`w : ℤ → Bool`). Theorem 2 (a) holds for any choice of
@@ -97,7 +118,13 @@ bond crossing its plane (`axesOK`, `axesOK2`).
 * the number sequences of Section 6 beyond Proposition 4 (pieces at distance n and closed walks of length n for n up to 14): of
   their terms only those at distance 1 and 2 and walk lengths 3 and 4 are proved here, for every stacking, through
   `ten_neighbours`, `prop4_b` and, for the regular tiling, `prop4_c_regular` (33, 18, 334);
-* Theorem 5 (Section 7: three heptahedra of the triangular bipyramid make one convex solid that fills space);
+* in Theorem 5 (a), the volume `2√2/27` (Mathlib has no volume formula for polytopes; `ThreeGen` already gives a triangulation
+  of the solid into 14 tetrahedra with corners among the fifteen, of total determinant volume 1728 in the model, but the
+  measure of a tetrahedron is not derived), the dihedral angles of the proof, and the reading of the faces and edges as the
+  faces and edges of a polytope: the entry proves the eleven half-spaces and the corners on each plane as integer data, and
+  counts as edges the pairs of corners on two common faces;
+* the paper's search for Theorem 5 (the numerical search of 36,675 placements; the exact SAT search on a torus), which the
+  explicit tiling and its Lean proof replace;
 * the paper's checks by computer (all words of 8 letters and long words; the periodic stackings counted from a neighbour rule),
   which the Lean proofs replace for the statements above.
 
@@ -112,7 +139,7 @@ bond crossing its plane (`axesOK`, `axesOK2`).
 * **The pieces hear the stacking; diamond's atoms do not.** On the bond network of diamond and of every close-packed stacking,
   the closed walks and the closed non-backtracking loops at an atom are the same in every stacking, at every length, and the
   polygons through an atom are the same up to length 17; the first difference is at polygon length 18 (DICTO's paper #102,
-  Theorem 1 and Theorem 5; machine-checked in the registered Palomar entry `loop-equality-lean`). Proposition 4 shows that the
+  Theorem 1 and Theorem 5; machine-checked in DICTO's Palomar entry PALOMAR-2026-11-28-000087). Proposition 4 shows that the
   contact network of the pieces is different: already at network distance 2 and at closed walks of length 4 it takes six sets
   of values, decided by the letters of exactly the four planes nearest the piece, in every stacking. So local stacking order,
   invisible to the walk statistics of the atoms, shows in how the space-filling pieces touch: an h among a piece's own two
@@ -131,8 +158,11 @@ piece and its tiling); Gabbrielli, Jiao and Torquato 2012 (the honeycomb, its fo
 tilings by sliding; no turning of layers, no diamond polytypes, no glued heptahedron); standard references on the quarter-cubic
 honeycomb (built of slab layers); DICTO's papers #126 (the regular tiling, Theorem 1 there) and #102 (the Loop Equality). A web
 search for tilings by this heptahedron in the stackings of diamond (diamond, lonsdaleite, polytypes) found none, and we know
-of no earlier formalisation of these statements. We claim no more than this: as far as these sources show,
-Theorem 2, Proposition 3 and Proposition 4 are new; Proposition 1 refines the observation of Gabbrielli, Jiao and Torquato from
+of no earlier formalisation of these statements. For Theorem 5 (the paper's Section 8): Goldberg's papers on space-filling
+polyhedra of 6 to 16 faces (1976–1982; no 11-faced space-filler), Grünbaum and Shephard (1980; no 11-faced tile), Inchbald's
+four space-filling hendecahedra (none with a nine-sided face), Wikipedia "Hendecahedron", and web searches; none contains this
+solid. We claim no more than this: as far as these sources show,
+Theorem 2, Proposition 3, Proposition 4 and Theorem 5 are new; Proposition 1 refines the observation of Gabbrielli, Jiao and Torquato from
 the separate tiles to the glued pieces.
 
 ## Proof account
@@ -162,18 +192,29 @@ slab theorem; the window lemma `window`: for `m ≥ 1 - K` the motion of slab `m
 one-sided word `uK w K`, by induction over the slabs with the same rule at every plane; then each one-sided theorem is read in the
 window `K = Kof j ≥ 5 - j` around the layer `j` it speaks of: the pieces, bonds, faces and contacts it involves lie within two
 layers, so inside the window, and `Psi` keeps squared distances, contacts and images of sets).
+Theorem 5: `ThreeDefs` (the bipyramid, the heptahedra, the eleven half-spaces, the motions and the lattice; tools: a point
+inside a closed half-space with a nonzero normal is in the open half-space, convex combinations of four points, a supporting
+inequality tight inside a segment is tight at both ends), `ThreeGen` (generated by an exact rational computation, every step
+re-checked by Lean: a decision tree of 14 leaves over face planes of the copies showing that every point of the fundamental
+parallelepiped `0 ≤ y ≤ 12, 0 ≤ z ≤ 12, 0 ≤ x - y - z ≤ 24` lies in a named copy; a decision tree of 15 leaves over the faces of
+a triangulation into 14 tetrahedra giving barycentric weights, so the solid lies in the hull of its corners; three independent
+tight face inequalities at each corner, so each is extreme), `ThreeSolid` (the union of the heptahedra equals the half-spaces:
+a point of the solid lies in the heptahedron of the sector where its coordinate opposite a base corner is least, with explicit
+weights; the cover of space by the floor of the lattice coordinates and the parallelepiped; disjoint interiors: a point inside
+two copies bounds the lattice difference, and each of the remaining cases is refuted by `linarith`; the face data by `decide`).
 `Solution.lean` transfers each theorem by definitional unfolding and, for the graph, `contactGraph_eq`.
 
 ## Files
 
-- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 42 compared theorems; read this
+- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 59 compared theorems; read this
   first.
 - `Solution.lean`: the same definitions and statements with proofs, each transferred from the library by definitional
   unfolding (for the contact network, `contactGraph_eq`).
 - `DictoStacking/`: the proof library (Stacking, Bonds, Hexagons, Reduction, Compose, ContactGeom, ContactRef, ContactRule,
-  ContactTen, ContactWalk, ContactBall, ContactCount, FaceShare, FaceWord, TwoSided). `ContactRef` and `FaceShare` are
-  generated tables with certificates; Lean re-checks every certificate.
-- `comparator.json`: the 42 compared theorems and the permitted axioms.
+  ContactTen, ContactWalk, ContactBall, ContactCount, FaceShare, FaceWord, TwoSided, ThreeDefs, ThreeGen, ThreeSolid).
+  `ContactRef`, `FaceShare` and `ThreeGen` are generated tables with certificates; Lean re-checks every certificate.
+- `comparator.json`: the 59 compared theorems and the permitted axioms.
+- `CLAIMS.md`: every claim of the paper and the theorems that prove it.
 - `formalization.yaml`: metadata (v0.4).
 
 ## Build and check
@@ -192,7 +233,9 @@ Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. `scripts/verify
 
 Controls. Changed Challenge statements are rejected by the comparator: five bonds instead of four, a wrong value in the six
 sets of Proposition 4 (b), at a c plane the face across the plane claimed inside the triangle, h and c swapped across a plane
-(two-sided words), and slab 0 instead of slab 1 claimed fixed. Changed library statements fail to compile: the letters
+(two-sided words), slab 0 instead of slab 1 claimed fixed, and for Theorem 5 25 edges instead of 24, the corners cut at a
+quarter instead of a third, and the two copies of a period claimed translates of each other. In Lean, `shift_control` proves
+that the model with one copy shifted by one unit overlaps. Changed library statements fail to compile: the letters
 swapped, five bonds, the hexagonal window for every plane, an unpaired corner, a hexagon of four vertices, inside-layer bonds
 eclipsed, and axes that are not crossing bonds; for Proposition 3, the c triangle claimed equal to the pentagon, a wrong
 partner, the h pentagon claimed whole, the partners read with the bottom rule and the wrong plane; for two-sided words, the
@@ -205,8 +248,8 @@ Submission, when the author decides: <https://submit.palomar-registry.org/>.
 
 ## Authorship
 
-DICTO proposed a proper stacking of heptahedra and diamond, the building by turns and the conjecture of
-Proposition 4, and directed the work. Proofs, computations, the Lean statements and proofs, and drafting were done with Claude
+DICTO proposed a proper stacking of heptahedra and diamond, the building by turns, the conjecture of
+Proposition 4 and testing what the three-heptahedra solid builds (Theorem 5), and directed the work. Proofs, computations, the Lean statements and proofs, and drafting were done with Claude
 (Anthropic); see `formalization.yaml`, section `automation`. The paper #127 has not been peer reviewed; no
 independent human line-by-line audit of the Lean code has been made.
 

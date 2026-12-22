@@ -13,7 +13,7 @@ The same definitions and statements as `Challenge.lean`, with proofs transferred
 `gw`).
 
 Source: DICTO, One Piece in Every Diamond Stacking, paper #127, Version 1, 4 December 2026,
-DICTO DOI: 10.5281/zenodo.24816786: Proposition 1, Theorem 2, Proposition 3 and Proposition 4.
+DICTO DOI: 10.5281/zenodo.24816786: Proposition 1, Theorem 2, Proposition 3, Proposition 4 and Theorem 5.
 
 The piece `H0` is the regular tetrahedron `O = (0,0,0), X₁ = (3,3,0), X₂ = (3,0,3), X₃ = (0,3,3)` with its three corners `Xᵢ`
 cut off a third of the way along the edges (Conway and Torquato's heptahedron); `HI0` is its point reflection through
@@ -44,6 +44,13 @@ diamond network.
   of a one-sided word, letter by letter (`window_copy`); and Theorem 2 (`word_tiling2`, `four_bonds2`, `hexagons2`, `corners2`,
   `letters_across2`, `letters_inside2`), Proposition 3 (`prop3_h2`, `prop3_c2`) and Proposition 4 (`ten_neighbours2`,
   `prop4_b2`, `prop4_c_local2`, `prop4_c_own_h2`, `prop4_c_own_c2`, `prop4_c_regular2`) hold for every two-sided word.
+* Theorem 5, in the integer model of the paper's proof (`bip_model`): the union `threeSolid` of the three heptahedra `hepta k`
+  of the triangular bipyramid round the apex is the intersection `solidH` of eleven half-spaces (`three_solid_eq`), convex
+  (`three_solid_convex`), with pairwise disjoint interiors of the heptahedra (`hepta_disjoint`), the convex hull of its fifteen
+  corners, exactly its extreme points (`three_solid_hull`, `three_solid_extreme`, `corners_int`); faces and edges as integer
+  data (`solidH_faces`, `faces_valid`, `face_sizes`, `face_equilateral`, `face_right`, `face_hexagon`, `edge_count`); its
+  copies `tile k t` in two orientations at the vectors of `lat12` tile space (`three_tiling`, `two_orientations`); a copy
+  shifted by one unit overlaps (`shift_control`).
 
 With Claude (Anthropic).
 -/
@@ -766,5 +773,167 @@ theorem prop4_c_regular2 (w : ℤ → Bool) (M : ℤ → P) (hM : axesOK2 w M) {
     (∀ κ : Bool, counts2 w M ⟨(t, κ), ht⟩ = (33, 18, 334)) ↔
       (w (idx t - 2) = false ∧ w (idx t - 1) = false ∧ w (idx t) = false ∧ w (idx t + 1) = false) := by
   simp only [counts2_eq]; exact DictoStacking.prop4_c_regular2 w M hM ht
+
+/-! ## Theorem 5: three heptahedra of the triangular bipyramid
+
+The integer model of the paper's proof (coordinates ×9 of the bipyramid of edge `2√2`, so edge `18√2`): the regular
+tetrahedron with apex `bipN = (9, 9, 9)` and base corners `bipA 0 = (9, -9, -9)`, `bipA 1 = (-9, 9, -9)`,
+`bipA 2 = (-9, -9, 9)`, glued on its base face to its mirror image, is the triangular bipyramid; its centre `bipO = (-3, -3, -3)`
+is the centroid of the shared face (`bip_model`). `hepta k` is the heptahedron of the bipyramid on the face
+`A_k A_(k+1) N`: the cone from `O` over the face (the convex combinations of `O, A_k, A_(k+1), N`), its three face corners cut
+off a third of the way along the edges (a corner's weight at most `2/3`). `threeSolid` is the union of the three heptahedra
+round the apex `N`, left in place; `solidH` the intersection of eleven half-spaces. -/
+
+def bipN : P := (9, 9, 9)
+def bipA : Fin 3 → P := ![(9, -9, -9), (-9, 9, -9), (-9, -9, 9)]
+def bipO : P := (-3, -3, -3)
+
+/-- The heptahedron on the face `A_k A_(k+1) N`. -/
+def hepta (k : Fin 3) : Set P :=
+  {p | ∃ a b c d : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ c ∧ 0 ≤ d ∧ a + b + c + d = 1 ∧ b ≤ 2 / 3 ∧ c ≤ 2 / 3 ∧ d ≤ 2 / 3 ∧
+    p = a • bipO + b • bipA k + c • bipA (k + 1) + d • bipN}
+
+/-- The three heptahedra round the apex `N`, left in place. -/
+def threeSolid : Set P := ⋃ k, hepta k
+
+/-- Eleven half-spaces: the base plane, the cut at the apex, the three side faces, six cuts at the base corners. -/
+def solidH : Set P :=
+  {p | -9 ≤ p.1 + p.2.1 + p.2.2 ∧ p.1 + p.2.1 + p.2.2 ≤ 15 ∧ -p.1 + p.2.1 + p.2.2 ≤ 9 ∧ p.1 - p.2.1 + p.2.2 ≤ 9 ∧
+    p.1 + p.2.1 - p.2.2 ≤ 9 ∧ p.1 - p.2.1 ≤ 12 ∧ p.2.1 - p.1 ≤ 12 ∧ p.2.1 - p.2.2 ≤ 12 ∧ p.2.2 - p.2.1 ≤ 12 ∧
+    p.1 - p.2.2 ≤ 12 ∧ p.2.2 - p.1 ≤ 12}
+
+/-- The fifteen corners. -/
+def solidCorner : Fin 15 → P :=
+  ![(-9, -3, 3), (-9, 3, -3), (-7, -7, 5), (-7, 5, -7), (-3, -9, 3), (-3, -3, 9), (-3, 3, -9), (-3, 9, -3), (3, -9, -3),
+    (3, -3, -9), (3, 3, 9), (3, 9, 3), (5, -7, -7), (9, -3, -3), (9, 3, 3)]
+
+/-- The two motions: the half turn about the `z`-axis, and the half turn about the axis `(1, -1, 0)`, each followed by a
+translation. -/
+def mot : Bool → P → P
+  | false, p => (9 - p.1, 3 - p.2.1, p.2.2 - 3)
+  | true, p => (-9 - p.2.1, -3 - p.1, 3 - p.2.2)
+
+/-- The period lattice: 12 times the fcc lattice. -/
+def lat12 : Set (ℤ × ℤ × ℤ) := {t | 12 ∣ t.1 ∧ 12 ∣ t.2.1 ∧ 12 ∣ t.2.2 ∧ 24 ∣ t.1 + t.2.1 + t.2.2}
+
+/-- An integer vector as a point. -/
+def toP (t : ℤ × ℤ × ℤ) : P := ((t.1 : ℝ), (t.2.1 : ℝ), (t.2.2 : ℝ))
+
+/-- The copy of the solid in orientation `k` at the vector `t`. -/
+def tile (k : Bool) (t : ℤ × ℤ × ℤ) : Set P := (fun p => mot k p + toP t) '' threeSolid
+
+/-- The corners as integer points. -/
+def cornerZ : Fin 15 → ℤ × ℤ × ℤ :=
+  ![(-9, -3, 3), (-9, 3, -3), (-7, -7, 5), (-7, 5, -7), (-3, -9, 3), (-3, -3, 9), (-3, 3, -9), (-3, 9, -3), (3, -9, -3),
+    (3, -3, -9), (3, 3, 9), (3, 9, 3), (5, -7, -7), (9, -3, -3), (9, 3, 3)]
+
+/-- The eleven faces `⟪n, p⟫ ≤ b`, in the order of `solidH`. -/
+def faceN : Fin 11 → ℤ × ℤ × ℤ :=
+  ![(-1, -1, -1), (1, 1, 1), (-1, 1, 1), (1, -1, 1), (1, 1, -1), (1, -1, 0), (-1, 1, 0), (0, 1, -1), (0, -1, 1),
+    (1, 0, -1), (-1, 0, 1)]
+def faceB : Fin 11 → ℤ := ![9, 15, 9, 9, 9, 12, 12, 12, 12, 12, 12]
+
+def dotZ (n v : ℤ × ℤ × ℤ) : ℤ := n.1 * v.1 + n.2.1 * v.2.1 + n.2.2 * v.2.2
+
+/-- Squared distance of integer points. -/
+def sqdZ (u v : ℤ × ℤ × ℤ) : ℤ := (u.1 - v.1) ^ 2 + (u.2.1 - v.2.1) ^ 2 + (u.2.2 - v.2.2) ^ 2
+
+/-- The corners on face `i`. -/
+def faceCorners (i : Fin 11) : Finset (Fin 15) := Finset.univ.filter fun j => dotZ (faceN i) (cornerZ j) = faceB i
+
+/-- The edges: pairs of corners lying together on two faces. -/
+def edgeSet : Finset (Fin 15 × Fin 15) :=
+  Finset.univ.filter fun e => e.1 < e.2 ∧ ∃ i i' : Fin 11, i < i' ∧ e.1 ∈ faceCorners i ∧ e.2 ∈ faceCorners i ∧
+    e.1 ∈ faceCorners i' ∧ e.2 ∈ faceCorners i'
+
+/-- **The model.** The four corners of the tetrahedron are at squared distance 648 (edge `18√2`): it is regular; `bipO` is the
+centroid of its base face. -/
+theorem bip_model : sq (bipN - bipA 0) = 648 ∧ sq (bipN - bipA 1) = 648 ∧ sq (bipN - bipA 2) = 648 ∧
+    sq (bipA 0 - bipA 1) = 648 ∧ sq (bipA 1 - bipA 2) = 648 ∧ sq (bipA 2 - bipA 0) = 648 ∧
+    (1 / 3 : ℝ) • (bipA 0 + bipA 1 + bipA 2) = bipO := by
+  simp only [sq, bipN, bipA, bipO, Fin.isValue, Matrix.cons_val, Prod.mk_sub_mk, Prod.mk_add_mk, Prod.smul_mk,
+    smul_eq_mul, Prod.mk.injEq]
+  norm_num
+
+/-- **Theorem 5 (a): the union of the three heptahedra is the intersection of eleven half-spaces.** -/
+theorem three_solid_eq : threeSolid = solidH := by
+  exact DictoStacking.three_solid_eq
+
+/-- **Theorem 5 (a): the solid is convex.** -/
+theorem three_solid_convex : Convex ℝ threeSolid := by
+  exact DictoStacking.three_solid_convex
+
+/-- **Theorem 5 (a): the three heptahedra have pairwise disjoint interiors.** -/
+theorem hepta_disjoint : Pairwise fun i j : Fin 3 => Disjoint (interior (hepta i)) (interior (hepta j)) := by
+  exact DictoStacking.hepta_disjoint
+
+/-- **Theorem 5 (a): the solid is the convex hull of its fifteen corners.** -/
+theorem three_solid_hull : threeSolid = convexHull ℝ (Set.range solidCorner) := by
+  exact DictoStacking.three_solid_hull
+
+/-- **Theorem 5 (a): 15 corners.** The fifteen corners are exactly the extreme points of the solid. -/
+theorem three_solid_extreme : Set.extremePoints ℝ threeSolid = Set.range solidCorner := by
+  exact DictoStacking.three_solid_extreme
+
+/-- The corners as integer points; they are distinct. -/
+theorem corners_int : (∀ j, solidCorner j = toP (cornerZ j)) ∧ Function.Injective cornerZ := by
+  exact ⟨DictoStacking.solidCorner_eq, DictoStacking.cornerZ_injective⟩
+
+/-- The eleven half-spaces of `solidH` are those of `faceN`, `faceB`. -/
+theorem solidH_faces :
+    solidH = {p | ∀ i, ((faceN i).1 : ℝ) * p.1 + (faceN i).2.1 * p.2.1 + (faceN i).2.2 * p.2.2 ≤ faceB i} := by
+  exact DictoStacking.solidH_faces
+
+/-- Every corner satisfies every face inequality. -/
+theorem faces_valid : ∀ i j, dotZ (faceN i) (cornerZ j) ≤ faceB i := by
+  exact DictoStacking.faces_valid
+
+/-- **Theorem 5 (a): 11 faces.** The numbers of corners on the faces: the base face has nine, the cut at the apex three, the
+three side faces six each, the six cuts at the base corners three each. -/
+theorem face_sizes : (List.ofFn fun i => (faceCorners i).card) = [9, 3, 6, 6, 6, 3, 3, 3, 3, 3, 3] := by
+  exact DictoStacking.face_sizes
+
+/-- The triangle at the apex is equilateral. -/
+theorem face_equilateral : ∀ u ∈ faceCorners 1, ∀ v ∈ faceCorners 1, ∀ u' ∈ faceCorners 1, ∀ v' ∈ faceCorners 1,
+    u ≠ v → u' ≠ v' → sqdZ (cornerZ u) (cornerZ v) = sqdZ (cornerZ u') (cornerZ v') := by
+  exact DictoStacking.face_equilateral
+
+/-- The six triangles at the base corners are right triangles. -/
+theorem face_right : ∀ i : Fin 11, 5 ≤ i.1 → ∃ u ∈ faceCorners i, ∃ v ∈ faceCorners i, ∃ w ∈ faceCorners i,
+    u ≠ v ∧ v ≠ w ∧ u ≠ w ∧
+      sqdZ (cornerZ u) (cornerZ v) + sqdZ (cornerZ v) (cornerZ w) = sqdZ (cornerZ u) (cornerZ w) := by
+  exact DictoStacking.face_right
+
+/-- The three side faces are regular hexagons: their six corners lie at squared distance 72 from the centre (coordinates ×6),
+and each has exactly two corners of the face at squared distance 72 (the sides equal the radius). -/
+theorem face_hexagon : ∀ i : Fin 11, 2 ≤ i.1 → i.1 ≤ 4 →
+    ∀ u ∈ faceCorners i,
+      sqdZ (6 * (cornerZ u).1, 6 * (cornerZ u).2.1, 6 * (cornerZ u).2.2)
+        (∑ j ∈ faceCorners i, (cornerZ j).1, ∑ j ∈ faceCorners i, (cornerZ j).2.1, ∑ j ∈ faceCorners i, (cornerZ j).2.2)
+        = 36 * 72 ∧
+      ((faceCorners i).filter fun v => sqdZ (cornerZ u) (cornerZ v) = 72).card = 2 := by
+  exact DictoStacking.face_hexagon
+
+/-- **Theorem 5 (a): 24 edges.** -/
+theorem edge_count : edgeSet.card = 24 := by
+  exact DictoStacking.edge_count
+
+/-- **Theorem 5 (b).** The copies `tile k t` (two orientations `k`, `t` in the period lattice) cover space, two copies with
+distinct indices have disjoint interiors, and each is moved by a motion keeping squared distances. -/
+theorem three_tiling :
+    (∀ p : P, ∃ t ∈ lat12, ∃ k : Bool, p ∈ tile k t) ∧
+    (∀ (k k' : Bool) (t t' : ℤ × ℤ × ℤ), t ∈ lat12 → t' ∈ lat12 → (k, t) ≠ (k', t') →
+      Disjoint (interior (tile k t)) (interior (tile k' t'))) ∧
+    (∀ (k : Bool) (p q : P), sq (mot k p - mot k q) = sq (p - q)) := by
+  exact DictoStacking.three_tiling
+
+/-- **Theorem 5 (b): two orientations.** The two copies of a period are not translates of each other. -/
+theorem two_orientations : ¬ ∃ v : P, tile true (0, 0, 0) = (· + v) '' tile false (0, 0, 0) := by
+  exact DictoStacking.two_orientations
+
+/-- **Control.** A copy shifted by one unit overlaps a copy of the tiling in interior points. -/
+theorem shift_control : ¬ Disjoint (interior (tile false (1, 0, 0))) (interior (tile true (24, 0, 0))) := by
+  exact DictoStacking.shift_control
+
 
 end HeptaStacking
