@@ -699,7 +699,7 @@ def mot : Bool → P → P
   | false, p => (9 - p.1, 3 - p.2.1, p.2.2 - 3)
   | true, p => (-9 - p.2.1, -3 - p.1, 3 - p.2.2)
 
-/-- The period lattice: 12 times the fcc lattice. -/
+/-- The period lattice: 12 times the lattice of integer vectors with even coordinate sum, which is 6 times this entry's `fcc`. -/
 def lat12 : Set (ℤ × ℤ × ℤ) := {t | 12 ∣ t.1 ∧ 12 ∣ t.2.1 ∧ 12 ∣ t.2.2 ∧ 24 ∣ t.1 + t.2.1 + t.2.2}
 
 /-- An integer vector as a point. -/

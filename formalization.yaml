@@ -21,8 +21,10 @@ project:
     the four planes nearest the piece; and the triangles
     in a layer plane meet whole triangles at h planes and lie inside pentagons
     at c planes, each pentagon meeting the faces across the plane in the shares
-    1/7 and 6/7 of its area. All of this holds for one-sided and for two-sided words (one
-    letter for every plane, e.g. the bi-infinite Fibonacci word). The
+    1/7 and 6/7 of its area. All of this holds for one-sided words and, except
+    the area shares, for two-sided words (one letter for every plane, e.g. the
+    bi-infinite Fibonacci word); the area shares are proved for one-sided
+    words only. The
     walk counts of the contact network thus depend on the stacking within two
     steps, whereas on diamond's own bond network the closed walks and closed
     non-backtracking loops at an atom are the same in every stacking (DICTO's
@@ -137,6 +139,19 @@ related_formalizations:
       diamond's bond network walk and loop counts at an atom do not depend on
       the stacking. No code is shared; it is cited for the contrast with
       Proposition 4 here.
+  - id: "PALOMAR-2026-12-04-000069"
+    relationship: "other"
+    note: >-
+      DICTO's registered Palomar entry for paper #126 (heptahedra-carbon-cages-lean): the cut piece
+      as a solid and the regular tiling. The cover and disjointness argument of the regular tiling
+      follows that paper; the heptahedra of Theorem 5 here are pieces of its kind. No module of that
+      entry is imported.
+  - id: "PALOMAR-2026-12-19-000331"
+    relationship: "other"
+    note: >-
+      DICTO's registered Palomar entry for Goldberg's heptahedra (goldberg-revisited-part3-lean, paper
+      #135), which proves that type 7-XVII, the half of a rhombohedron named here, fills space. No
+      module of that entry is imported.
 
 status:
   scope: >-
@@ -172,9 +187,12 @@ status:
     disjoint interiors (three_tiling), the two orientations differ
     (two_orientations), and a copy shifted by one unit overlaps
     (shift_control). Not formalised: the area statements of Proposition 3 for
-    two-sided words; in Proposition 3, which face takes which share (in a c plane the triangle 1/7 and a pentagon 6/7, in an h plane two pentagons) and that exactly one piece takes each share: the entry proves that both shares occur and no other; the number sequences of Section 6 beyond the terms at
+    two-sided words; in Proposition 3, which face takes which share (in a c plane the triangle 1/7 and a pentagon 6/7, in an h plane two pentagons) and that exactly one piece takes each share: the entry proves that both shares occur and no other; that the face of a piece in a layer plane is a pentagon or a triangle (the statements are about the sets faceIn; their areas are in the ratio 7 to 1); the number sequences of Section 6 beyond the terms at
     distance 1 and 2 and walk lengths 3 and 4 given by Proposition 4; the
-    dihedral angles in the proof of Theorem 5; the paper's
+    dihedral angles in the proof of Theorem 5; the reading of the integer
+    face data as the faces and edges of a polytope (the entry proves the
+    eleven half-spaces, the corners on each plane and the pairs of corners on
+    two common faces as integer data); that the face of a piece in a layer plane is a pentagon or a triangle (the statements are about the sets faceIn; their areas are in the ratio 7 to 1); the paper's
     computer checks and searches, which the Lean proofs replace for the
     statements above.
   sorry_count: 0

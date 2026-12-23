@@ -122,6 +122,7 @@ bond crossing its plane (`axesOK`, `axesOK2`).
 * the area statements of Proposition 3 for two-sided words (the entry proves them for the words of the paper's construction,
   one letter for each plane above the first; the set statements are proved for both);
 * in Proposition 3, which face takes which share (in a c plane the triangle 1/7 and a pentagon 6/7, in an h plane two pentagons) and that exactly one piece takes each share: the entry proves that both shares occur and no other;
+* that the face of a piece in a layer plane is a pentagon or a triangle (the statements are about the sets faceIn; their areas are in the ratio 7 to 1);
 * the number sequences of Section 6 beyond Proposition 4 (pieces at distance n and closed walks of length n for n up to 14): of
   their terms only those at distance 1 and 2 and walk lengths 3 and 4 are proved here, for every stacking, through
   `ten_neighbours`, `prop4_b` and, for the regular tiling, `prop4_c_regular` (33, 18, 334);
@@ -164,7 +165,7 @@ piece and its tiling); Gabbrielli, Jiao and Torquato 2012 (the honeycomb, its fo
 tilings by sliding; no turning of layers, no diamond polytypes, no glued heptahedron); standard references on the quarter-cubic
 honeycomb (built of slab layers); DICTO's papers #126 (the regular tiling, Theorem 1 there) and #102 (the Loop Equality). A web
 search for tilings by this heptahedron in the stackings of diamond (diamond, lonsdaleite, polytypes) found none, and we know
-of no earlier formalisation of these statements. For Theorem 5 (the paper's Section 8): Goldberg's papers on space-filling
+of no earlier formalisation of these statements. For Theorem 5 (sources as listed in the paper's Section 8): Goldberg's papers on space-filling
 polyhedra of 6 to 16 faces (1976–1982; no 11-faced space-filler), Grünbaum and Shephard (1980; no 11-faced tile), Inchbald's
 four space-filling hendecahedra (none with a nine-sided face), Wikipedia "Hendecahedron", and web searches; none contains this
 solid. We claim no more than this: as far as these sources show,
