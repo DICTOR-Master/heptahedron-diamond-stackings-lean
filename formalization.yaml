@@ -192,7 +192,7 @@ status:
     dihedral angles in the proof of Theorem 5; the reading of the integer
     face data as the faces and edges of a polytope (the entry proves the
     eleven half-spaces, the corners on each plane and the pairs of corners on
-    two common faces as integer data); that the face of a piece in a layer plane is a pentagon or a triangle (the statements are about the sets faceIn; their areas are in the ratio 7 to 1); the paper's
+    two common faces as integer data); the paper's
     computer checks and searches, which the Lean proofs replace for the
     statements above.
   sorry_count: 0
